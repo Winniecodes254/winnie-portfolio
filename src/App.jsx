@@ -1,10 +1,12 @@
+import { useEffect } from "react";
 import "./App.css";
 
 const projects = [
   {
     number: "01",
+     visual: "mindbridge",
     title: "MindBridge AI",
-    category: "MENTAL WELLNESS PLATFORM",
+      category: "MENTAL WELLNESS PLATFORM",
     description:
       "A mental wellness platform featuring mood tracking, grounding exercises, emergency contacts and support resources.",
     technologies: ["React", "JavaScript", "CSS"],
@@ -12,6 +14,7 @@ const projects = [
   },
   {
     number: "02",
+    visual: "liveedit",
     title: "LiveEdit AI Plugin System",
     category: "OPEN SOURCE CONTRIBUTION",
     description:
@@ -21,6 +24,7 @@ const projects = [
   },
   {
     number: "03",
+    visual: "jobs-website",
     title: "Jobs Website",
     category: "WEB DEVELOPMENT",
     description:
@@ -32,16 +36,51 @@ const projects = [
 
 const skills = [
   "Java",
-  "JavaScript",
   "Python",
+  "JavaScript",
   "C++",
-  "React",
-  "HTML & CSS",
+  "React.js",
+  "HTML5",
+  "CSS3",
+  "Web Design",
+  "UI/UX Design",
+  "Figma",
   "MySQL",
-  "Git & GitHub",
+  "SQL",
+  "Database Design",
+  "Git",
+  "GitHub",
+  "Responsive Design",
+  "API Integration",
+  "Data Analysis",
+  "Software Testing",
+  "Problem Solving",
 ];
 
 function App() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document
+      .querySelectorAll(".section, .project-card, .skill-card")
+      .forEach((element) => {
+        element.classList.add("reveal");
+        observer.observe(element);
+      });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="portfolio">
       <nav className="navbar">
@@ -114,10 +153,25 @@ function App() {
                 <span>✦</span>
               </div>
             </div>
-
+            <div className="orbit-tag orbit-one">⚡ JavaScript</div>
+<div className="orbit-tag orbit-two">✦ React</div>
+<div className="orbit-tag orbit-three">⌘ Python</div>
+<div className="orbit-tag orbit-four">◈ UI/UX</div>
             <div className="floating-badge">Open to opportunities ✨</div>
           </div>
         </section>
+        <div className="tech-ticker">
+  <div className="ticker-track">
+    {Array(2).fill([
+      "JAVA", "PYTHON", "REACT", "UI/UX DESIGN",
+      "JAVASCRIPT", "MYSQL", "WEB DESIGN", "GIT & GITHUB"
+    ]).flat().map((tech, index) => (
+      <span key={index}>
+        {tech} <b>✦</b>
+      </span>
+    ))}
+  </div>
+</div>
 
         <section className="about section" id="about">
           <div className="section-label">01 / ABOUT ME</div>
@@ -176,7 +230,11 @@ function App() {
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
                 <div className="project-number">{project.number}</div>
-
+<div className={`project-visual ${project.visual}`}>
+  {project.visual === "mindbridge" && <span>🧠</span>}
+  {project.visual === "liveedit" && <span>✦ AI</span>}
+  {project.visual === "jobs" && <span>💼</span>}
+</div>
                 <p className="project-category">{project.category}</p>
 
                 <h3>{project.title}</h3>
