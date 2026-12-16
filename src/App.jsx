@@ -4,12 +4,12 @@ import "./App.css";
 const projects = [
   {
     number: "01",
-     visual: "mindbridge",
+    visual: "mindbridge",
     title: "MindBridge AI",
-      category: "MENTAL WELLNESS PLATFORM",
+    category: "MENTAL WELLNESS PLATFORM",
     description:
-      "A mental wellness platform featuring mood tracking, grounding exercises, emergency contacts and support resources.",
-    technologies: ["React", "JavaScript", "CSS"],
+      "A mental wellness platform featuring supportive AI chat, mood tracking, grounding exercises, emergency contacts and support resources.",
+    technologies: ["React", "JavaScript", "Express", "MySQL"],
     link: "https://github.com/Winniecodes254/mindbridge-ai",
   },
   {
@@ -19,7 +19,7 @@ const projects = [
     category: "OPEN SOURCE CONTRIBUTION",
     description:
       "Contributed to an open-source project focused on integrating external AI providers into an existing application.",
-    technologies: ["Python", "AI", "Git"],
+    technologies: ["Python", "AI", "Git", "GitHub"],
     link: "https://github.com/Winniecodes254/LiveEdit-plug-in-system",
   },
   {
@@ -31,6 +31,36 @@ const projects = [
       "A web development project exploring website design and practical frontend development.",
     technologies: ["JavaScript", "HTML", "CSS"],
     link: "https://github.com/Winniecodes254/jobs-website",
+  },
+  {
+    number: "04",
+    visual: "studenthub",
+    title: "StudentHub",
+    category: "JAVA DESKTOP APPLICATION",
+    description:
+      "A student management application with role-based access for administrators, staff and students, backed by a MySQL database.",
+    technologies: ["Java", "Maven", "MySQL", "Swing"],
+    link: "https://github.com/Winniecodes254?tab=repositories",
+  },
+  {
+    number: "05",
+    visual: "finance",
+    title: "Personal Finance Tracker",
+    category: "JAVA APPLICATION",
+    description:
+      "A personal finance project built in Java to organise and track financial information.",
+    technologies: ["Java", "OOP", "NetBeans"],
+    link: "https://github.com/Winniecodes254?tab=repositories",
+  },
+  {
+    number: "06",
+    visual: "library",
+    title: "Library Management System",
+    category: "DATABASE-DRIVEN APPLICATION",
+    description:
+      "A Java and MySQL application for managing books, members, borrowing and returns, with activity logging.",
+    technologies: ["Java", "MySQL", "JDBC", "Swing"],
+    link: "https://github.com/Winniecodes254?tab=repositories",
   },
 ];
 
@@ -153,25 +183,39 @@ function App() {
                 <span>✦</span>
               </div>
             </div>
+
             <div className="orbit-tag orbit-one">⚡ JavaScript</div>
-<div className="orbit-tag orbit-two">✦ React</div>
-<div className="orbit-tag orbit-three">⌘ Python</div>
-<div className="orbit-tag orbit-four">◈ UI/UX</div>
-            <div className="floating-badge">Open to opportunities ✨</div>
+            <div className="orbit-tag orbit-two">✦ React</div>
+            <div className="orbit-tag orbit-three">⌘ Python</div>
+            <div className="orbit-tag orbit-four">◈ UI/UX</div>
+
+            <div className="floating-badge">
+              Open to opportunities ✨
+            </div>
           </div>
         </section>
+
         <div className="tech-ticker">
-  <div className="ticker-track">
-    {Array(2).fill([
-      "JAVA", "PYTHON", "REACT", "UI/UX DESIGN",
-      "JAVASCRIPT", "MYSQL", "WEB DESIGN", "GIT & GITHUB"
-    ]).flat().map((tech, index) => (
-      <span key={index}>
-        {tech} <b>✦</b>
-      </span>
-    ))}
-  </div>
-</div>
+          <div className="ticker-track">
+            {Array(2)
+              .fill([
+                "JAVA",
+                "PYTHON",
+                "REACT",
+                "UI/UX DESIGN",
+                "JAVASCRIPT",
+                "MYSQL",
+                "WEB DESIGN",
+                "GIT & GITHUB",
+              ])
+              .flat()
+              .map((tech, index) => (
+                <span key={index}>
+                  {tech} <b>✦</b>
+                </span>
+              ))}
+          </div>
+        </div>
 
         <section className="about section" id="about">
           <div className="section-label">01 / ABOUT ME</div>
@@ -229,13 +273,22 @@ function App() {
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
-                <div className="project-number">{project.number}</div>
-<div className={`project-visual ${project.visual}`}>
-  {project.visual === "mindbridge" && <span>🧠</span>}
-  {project.visual === "liveedit" && <span>✦ AI</span>}
-  {project.visual === "jobs" && <span>💼</span>}
-</div>
-                <p className="project-category">{project.category}</p>
+                <div className="project-number">
+                  {project.number}
+                </div>
+
+                <div className={`project-visual ${project.visual}`}>
+                  {project.visual === "mindbridge" && <span>🧠</span>}
+                  {project.visual === "liveedit" && <span>✦ AI</span>}
+                  {project.visual === "jobs-website" && <span>💼</span>}
+                  {project.visual === "studenthub" && <span>🎓</span>}
+                  {project.visual === "finance" && <span>💰</span>}
+                  {project.visual === "library" && <span>📚</span>}
+                </div>
+
+                <p className="project-category">
+                  {project.category}
+                </p>
 
                 <h3>{project.title}</h3>
 
@@ -263,7 +316,6 @@ function App() {
         </section>
 
         <section className="education section">
-
           <div className="education-card">
             <div>
               <h3>Kenyatta University</h3>
@@ -301,7 +353,11 @@ function App() {
           </a>
 
           <div className="social-links">
-            <a href="https://github.com/Winniecodes254" target="_blank" rel="noreferrer">
+            <a
+              href="https://github.com/Winniecodes254"
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub ↗
             </a>
 
@@ -321,7 +377,9 @@ function App() {
       </main>
 
       <footer>
-        <a href="#home" className="logo">W<span>.</span></a>
+        <a href="#home" className="logo">
+          W<span>.</span>
+        </a>
         <p>Designed & built by Winnie Achieng © 2026</p>
         <a href="#home">Back to top ↑</a>
       </footer>
